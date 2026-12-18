@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Cumplimiento ultimos 30 dias</h1>
+
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+    {% for fila in resumen %}
+    <div class="bg-white rounded-lg shadow p-4">
+        <p class="text-sm text-gray-500">{{ fila.categoria }}</p>
+        <p class="text-2xl font-bold {% if fila.pct < 90 %}text-red-600{% else %}text-emerald-600{% endif %}">
+            {{ fila.pct }}%
+        </p>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="text-lg font-semibold mb-2">Tendencia diaria (ultimos 14 dias)</h2>
+<div class="bg-white rounded-lg shadow p-4 mb-8">
+    <table class="w-full text-sm">
+        <thead><tr class="text-left text-gray-500"><th>Fecha</th><th>% Cumplimiento</th></tr></thead>
+        <tbody>
+        {% for t in tendencia %}
+            <tr class="border-t">
+                <td class="py-1">{{ t.fecha }}</td>
+                <td class="py-1 font-medium">{{ t.pct if t.pct is not none else "-" }}%</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="text-lg font-semibold mb-2">Ultimos incumplimientos</h2>
+<table class="w-full bg-white rounded-lg shadow overflow-hidden text-sm">
+    <thead class="bg-gray-200 text-left">
+        <tr><th class="p-2">Item</th><th class="p-2">Fecha</th><th class="p-2">Turno</th><th class="p-2">Observacion</th></tr>
+    </thead>
+    <tbody>
+        {% for i in incumplimientos %}
+        <tr class="border-t">
+            <td class="p-2">{{ i.descripcion }}</td>
+            <td class="p-2">{{ i.fecha }}</td>
+            <td class="p-2">{{ i.turno }}</td>
+            <td class="p-2 text-gray-500">{{ i.observacion or "-" }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="p-4 text-center text-gray-400">Sin incumplimientos recientes</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Checklist del Turno</h1>
+
+<form hx-post="/checklist" hx-target="#resultado" hx-swap="innerHTML" class="space-y-4">
+    <div class="bg-white rounded-lg shadow p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+            <label class="block text-sm text-gray-500 mb-1">Fecha</label>
+            <input type="date" name="fecha" value="{{ hoy }}" class="w-full border rounded p-2" required>
+        </div>
+        <div>
+            <label class="block text-sm text-gray-500 mb-1">Turno</label>
+            <select name="turno" class="w-full border rounded p-2">
+                <option>Manana</option><option>Tarde</option><option>Noche</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm text-gray-500 mb-1">Responsable</label>
+            <input type="text" name="responsable" class="w-full border rounded p-2" required>
+        </div>
+    </div>
+
+    {% set categoria_actual = namespace(valor=None) %}
+    {% for item in items %}
+        {% if item.categoria != categoria_actual.valor %}
+            {% set categoria_actual.valor = item.categoria %}
+            <h3 class="font-semibold text-gray-700 mt-4">{{ item.categoria }}</h3>
+        {% endif %}
+        <div class="bg-white rounded-lg shadow p-3 flex flex-col md:flex-row md:items-center gap-2">
+            <span class="flex-1 text-sm">{{ item.descripcion }}</span>
+            <div class="flex gap-3 text-sm">
+                <label><input type="radio" name="cumple_{{ item.id }}" value="Si" checked> Si</label>
+                <label><input type="radio" name="cumple_{{ item.id }}" value="No"> No</label>
+                <label><input type="radio" name="cumple_{{ item.id }}" value="NA"> N/A</label>
+            </div>
+            <input type="text" name="obs_{{ item.id }}" placeholder="Observacion (opcional)"
+                   class="border rounded p-1 text-sm md:w-64">
+        </div>
+    {% endfor %}
+
+    <button class="bg-emerald-700 text-white rounded p-2 px-6">Guardar checklist</button>
+</form>
+
+<div id="resultado" class="mt-4"></div>
+{% endblock %}

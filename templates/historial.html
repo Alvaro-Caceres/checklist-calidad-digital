@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Historial (ultimos 100 registros)</h1>
+<table class="w-full bg-white rounded-lg shadow overflow-hidden text-sm">
+    <thead class="bg-gray-200 text-left">
+        <tr>
+            <th class="p-2">Fecha</th><th class="p-2">Turno</th><th class="p-2">Item</th>
+            <th class="p-2">Cumple</th><th class="p-2">Observacion</th><th class="p-2">Responsable</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in registros %}
+        <tr class="border-t">
+            <td class="p-2">{{ r.fecha }}</td>
+            <td class="p-2">{{ r.turno }}</td>
+            <td class="p-2">{{ r.descripcion }}</td>
+            <td class="p-2 {% if r.cumple == 'No' %}text-red-600 font-medium{% endif %}">{{ r.cumple }}</td>
+            <td class="p-2 text-gray-500">{{ r.observacion or "-" }}</td>
+            <td class="p-2">{{ r.responsable }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
